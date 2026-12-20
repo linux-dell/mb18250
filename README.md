@@ -17,6 +17,8 @@ away, with no workarounds. Everything in this repository is about what comes aft
 
 ## Test machine
 
+**Ownership**: I currently have this device
+
 | | |
 |---|---|
 | CPU | Intel Core Ultra 7 265HX |
