@@ -41,7 +41,7 @@ As of Fedora 45.
 | | Meaning |
 |---|---|
 | ✅ | Works out of the box |
-| ✳️ | Works, but worth a look, for example something to optimize |
+| ✳️ | Works, but worth a look, for example something to optimise |
 | ☑️ | Works after extra steps, such as installing a driver or running a script |
 | ❗ | Works, but with a problem that seriously affects use |
 | 🔄 | Work in progress |
@@ -57,7 +57,7 @@ As of Fedora 45.
 | Ethernet (Intel I226-LM) | `8086:125b` | ❓ Worked with default settings, not retested since | [Power saving change](docs/power.md#ethernet) |
 | 5G modem (DW5934e) | `105b:e11d` | ❗ Works with extra software, but sometimes drops off until a reboot | [Setup and known problem](docs/wwan.md) |
 | Smart card | `0a5c:5865` | ✳️ Works | [Stops the CPU from idling deeply](docs/power.md#smart-card-service) |
-| NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md) |
+| NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md). Only run by hand so far, not installed |
 | Fingerprint reader | `0a5c:5865` | 🔄 Not working yet | [Needs a third-party driver](docs/fingerprint.md) |
 | Suspend (s2idle) | | ✳️ Works, with high drain | [Loses about 24% of the battery per day](docs/power.md#suspend) (about 1 W) |
 | Webcam, speakers, microphone | | ✅ Works | |
@@ -84,6 +84,6 @@ Not fixes, just preferences:
 - [Boot screen size](docs/tweaks.md#boot-screen-size-plymouth): very small by default, very
   large at 2x, nothing in between
 
-## License
+## Licence
 
 [MIT](LICENSE)

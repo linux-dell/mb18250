@@ -9,12 +9,12 @@ handles the [fingerprint reader](fingerprint.md) and smart cards.
 ## Where to hold the card
 
 The NFC area has no marking. It is **on the right side of the touchpad itself, halfway
-between top and bottom**. Its center is about 32 mm in from the touchpad's right edge, which
+between top and bottom**. Its centre is about 32 mm in from the touchpad's right edge, which
 is about a quarter of the width. The touchpad is about 133 x 90 mm.
 
 ![Touchpad with the NFC area marked on the right side, halfway between top and bottom](images/nfc-location.svg)
 
-The position of the center is to scale. The size of the circle is not.
+The position of the centre is to scale. The size of the circle is not.
 
 ## Problem
 
