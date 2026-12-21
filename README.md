@@ -16,8 +16,8 @@ undo each fix.
 > Before installing Fedora 45, set the storage mode in the BIOS setup to **AHCI/NVMe**. With
 > **RAID On** (Intel RST with VMD), the installer does not see any SSD.
 
-The setting is called **SATA/NVMe Operation**. On some Dell models it only shows after
-turning on **Advanced Setup** in the top left of the BIOS setup.
+The setting is called **SATA/NVMe Operation**. You may need to turn on
+**Advanced Setup** in the top left of the BIOS setup to see this option.
 
 **If Windows is already installed** with RAID On, it may fail to boot after switching to
 AHCI/NVMe, with `INACCESSIBLE_BOOT_DEVICE` (0x7B). This was not tested, because this laptop
