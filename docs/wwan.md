@@ -19,6 +19,14 @@ after a full power off and after a modem reset, with SELinux enforcing and no de
 unlock after a real resume has not been seen yet, because the modem stayed unlocked every
 time.
 
+On Fedora 45 Live, the current version of the script was online at the first attempt after
+a cold boot (2 of 2) and after a modem reset (10 of 10). It has not been tested on the
+installed system yet.
+
+**Slot 2 shown as active and empty?** That is only a display error. The SIM card in slot 1
+is in use and works, see
+[Connect](https://github.com/linux-dell/wwan-dw5934e#connect).
+
 ## Modem disappears until the next boot
 
 **Problem:** the modem sometimes fails to wake up, and the kernel cannot reset it:
@@ -29,21 +37,31 @@ mhi-pci-generic 0000:82:00.0: failed to resume device: -22
 mhi-pci-generic 0000:82:00.0: reset failed
 ```
 
-Seen four times between July and December 2026. `mmcli -L` then finds no modem, while
+Seen five times between July and December 2026. `mmcli -L` then finds no modem, while
 `nmcli radio wwan` still says `enabled`, so do not rely on that to check it.
 
-**Workaround:** reboot. The modem came back after a reboot each time. Reloading the driver,
-or removing the PCI device and rescanning, did not bring it back.
+**Workaround:** reboot, or turn the computer off and on. The modem came back each time.
+Reloading the driver, or removing the PCI device and rescanning, did not bring it back.
 
 **Cause:** unknown. The log shows the failure happening while the modem resumes from
 runtime power saving, but not why it fails.
+
+The fifth time was on Fedora 45 Live (kernel 7.2.11) with default power saving, without the
+rule below. The modem was connected and idle, and the laptop had not been suspended since
+it was turned on. ModemManager reads the modem's statistics every 30 seconds, which wakes
+it. The modem woke up normally many times, until once the PCIe link did not come back:
+
+```
+pcieport 0000:80:1c.1: Data Link Layer Link Active not set in 100 msec
+```
 
 ### Being tested: keeping the modem out of D3cold
 
 Keeping the modem out of D3cold, its deepest power saving state, might prevent this.
 Since 21 December 2026 this laptop has a udev rule for it. Whether it helps **is not proven
-yet**: the failures so far were between two days and several months apart, so it needs a
-long time without one.
+yet**: on the installed system the failures were between two days and several months apart,
+so it needs a long time without one. On Fedora Live, without the rule, one happened within
+an hour of turning the laptop on.
 
 `/etc/udev/rules.d/80-wwan-no-d3cold.rules`:
 

@@ -82,7 +82,7 @@ As of Fedora 45.
 |---|---|---|---|
 | Intel graphics | `8086:7d67` | ✅ Works | `i915` |
 | Internal display, 120 Hz with PSR2 | | ✅ Works | [No setup needed](docs/power.md#display-psr2) |
-| NVIDIA graphics | `10de:2c38` | ☑️ Works with the RPM Fusion driver | [Driver, and a fix for slow app startup](docs/nvidia.md) |
+| NVIDIA graphics | `10de:2c38` | ☑️ Works with the RPM Fusion driver | [Driver, and a fix for slow app startup](docs/nvidia.md). Basic rendering also works [without it](docs/nvidia.md#without-the-nvidia-driver) |
 | Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ Works | `iwlwifi` |
 | Ethernet (Intel I226-LM) | `8086:125b` | ❓ Worked with default settings, not retested with a cable since; dropped off once | [Power saving change](docs/power.md#ethernet) |
 | 5G modem (DW5934e) | `105b:e11d` | ❗ Works with extra software, but sometimes drops off until a reboot | [Setup and known problem](docs/wwan.md) |

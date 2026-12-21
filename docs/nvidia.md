@@ -39,6 +39,26 @@ With the fix in place, Vulkan apps use the Intel GPU unless told otherwise:
   __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia VK_LOADER_DRIVERS_SELECT="*nvidia*" %command%
   ```
 
+## Without the NVIDIA driver
+
+Fedora's own open-source driver also works: `nouveau`, with OpenGL running on Vulkan
+(Zink on NVK). Nothing needs to be installed. Tested on Fedora 45 Live (kernel 7.2.11,
+Mesa 26.2.3):
+
+- OpenGL 4.6 and Vulkan programs ran on the NVIDIA GPU, in a window and off-screen, with
+  no errors in the kernel log.
+- The GPU powered off when idle and woke up again, 3 out of 3 times.
+- `vulkaninfo --summary` fails with `ERROR_OUT_OF_HOST_MEMORY` while it looks for
+  displays. Vulkan programs are not affected.
+
+Apps use the Intel GPU by default. To run one on the NVIDIA GPU:
+
+```
+DRI_PRIME=pci-0000_30_00_0 <program>
+```
+
+Not tested: external displays, long loads, video and games.
+
 ## Driver updates
 
 The driver is `akmod-nvidia` from [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA),
