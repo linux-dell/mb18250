@@ -9,10 +9,13 @@ and it sometimes drops off until the next reboot.
 script for it. `mmcli -L` and GNOME may show the modem, but it cannot connect. With only
 Foxconn's unlock tool installed, SELinux can also block unlocking after a resume.
 
-**Fix:** follow [linux-dell/wwan-dw5934e](https://github.com/linux-dell/wwan-dw5934e). Its
-installer adds Foxconn's unlock tool (closed source, runs as root) and an SELinux policy.
+**Fix:** follow [linux-dell/wwan-dw5934e](https://github.com/linux-dell/wwan-dw5934e). By
+default its installer adds a short open-source unlock script, which ModemManager runs
+whenever the modem is locked. No closed-source software, boot service or SELinux policy is
+needed. It can also install Foxconn's tool instead, the way Dell's Ubuntu image does.
 
-**Status:** works on this laptop. Unlocking was tested at boot and after a modem reset. An
+**Status:** works on this laptop with the open-source script. Unlocking was tested at boot
+after a full power off and after a modem reset, with SELinux enforcing and no denials. An
 unlock after a real resume has not been seen yet, because the modem stayed unlocked every
 time.
 
@@ -35,17 +38,42 @@ or removing the PCI device and rescanning, did not bring it back.
 **Cause:** unknown. The log shows the failure happening while the modem resumes from
 runtime power saving, but not why it fails.
 
-Limiting the modem's power saving might prevent it. That is being tested and **is not
-proven yet**. To turn runtime power saving off until the next reboot, once the modem is
-connected (the PCI address may differ):
+### Being tested: keeping the modem out of D3cold
+
+Keeping the modem out of D3cold, its deepest power saving state, might prevent this.
+Since 21 December 2026 this laptop has a udev rule for it. Whether it helps **is not proven
+yet**: the failures so far were between two days and several months apart, so it needs a
+long time without one.
+
+`/etc/udev/rules.d/80-wwan-no-d3cold.rules`:
+
+```
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x105b", ATTR{device}=="0xe11d", ATTR{d3cold_allowed}="0"
+```
+
+The modem still uses runtime power saving, but only D3hot, so its power is no longer cut.
+Unlike `power/control` (see below), the driver leaves this setting alone, so the rule
+works: after a reboot, `cat /sys/bus/pci/devices/0000:82:00.0/d3cold_allowed` prints `0`.
+To undo it, delete the file and reboot.
+
+Cost in power, measured on battery with the modem connected but idle:
+
+| Setting | Laptop awake | Suspended |
+|---|---|---|
+| Default | 8.70 W | 0.94 W (21.6 hours) |
+| D3cold off (this rule) | 8.36 W | 0.96 W (12.2 hours, see [Power](power.md)) |
+| Runtime power saving off | 8.55 W | not measured |
+
+The differences are within the variation between runs. A 12-minute suspend with the rule
+spent 98.9% of the time in S0ix, and the modem reconnected afterwards.
+
+If the modem still drops off with the rule, the next step is to turn runtime power saving
+off completely. Until the next reboot, once the modem is connected (the PCI address may
+differ):
 
 ```
 echo on | sudo tee /sys/bus/pci/devices/0000:82:00.0/power/control
 ```
-
-With the modem connected but idle and the laptop awake, this made no measurable difference
-to power use (8.55 W, against 8.70 W by default, which is within the variation between
-runs). The effect during suspend was not measured.
 
 A udev rule that sets `power/control` to `on` when the PCI device is added does **not**
 work. The `mhi_pci_generic` driver sets it back to `auto` once the modem is ready. After a
@@ -66,4 +94,4 @@ Whether it has anything to do with the modem disappearing is unknown.
 
 Turning runtime power saving off, with the `power/control` command above, was the
 workaround noted on Fedora 43. Whether it still stops the errors on Fedora 45 has not been
-tested.
+tested. The D3cold rule does not stop them: they still appear with it.

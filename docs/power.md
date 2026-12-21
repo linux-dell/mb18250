@@ -145,8 +145,9 @@ The cause is unknown. Other tests rule out some suspects:
 | 12.2 hours | 0.96 W | suspended | connected, D3cold off |
 
 In the last test the modem was kept out of D3cold (`d3cold_allowed` set to `0`), which is
-being tried against [the modem dropping off](wwan.md). That was the only change from the
-21.6-hour test, and the difference is within measurement error.
+being tried against
+[the modem dropping off](wwan.md#being-tested-keeping-the-modem-out-of-d3cold). That was
+the only change from the 21.6-hour test, and the difference is within measurement error.
 
 Neither the smart card chip nor the 5G modem makes much difference. Things not ruled out are
 the NVIDIA GPU (the driver's S0ix power management is off by default), Ethernet and the
