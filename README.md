@@ -12,8 +12,38 @@ undo each fix.
 
 ## Installation
 
-Nothing special is needed. Fedora Workstation installed normally and booted straight
-away, with no workarounds. Everything in this repository is about what comes after.
+> [!IMPORTANT]
+> Before installing Fedora 45, set the storage mode in the BIOS setup to **AHCI/NVMe**. With
+> **RAID On** (Intel RST with VMD), the installer does not see any SSD.
+
+The setting is called **SATA/NVMe Operation**. On some Dell models it only shows after
+turning on **Advanced Setup** in the top left of the BIOS setup.
+
+**If Windows is already installed** with RAID On, it may fail to boot after switching to
+AHCI/NVMe, with `INACCESSIBLE_BOOT_DEVICE` (0x7B). This was not tested, because this laptop
+has no Windows. If it happens, switching back should make it boot again. **Always have your
+BitLocker recovery key ready before touching storage / firmware / booting settings.**
+
+With AHCI/NVMe, nothing else special is needed. Fedora Workstation installed normally and
+booted straight away, with no workarounds. The rest of this repository is about what comes
+after.
+
+### Why RAID On does not work
+
+The Fedora 45 Workstation image has kernel 7.2.11, which cannot set up this laptop's VMD
+controller (`8086:ad0b`), so the SSDs behind it never appear:
+
+```
+vmd 0000:00:0e.0: Unknown Bus Offset Setting (3)
+```
+
+Newer kernels can. This laptop's own Fedora was installed with AHCI/NVMe. Now on Fedora 45
+with kernel 7.3.9, it also boots after switching to RAID On, without rebuilding the
+initramfs. Even so, AHCI/NVMe is the safer choice: with RAID On, the Fedora 45 image cannot
+be used to repair the system, and older kernels in the boot menu may not find the SSDs
+either.
+
+The power figures in this repository were all measured with AHCI/NVMe.
 
 ## Test machine
 
@@ -60,13 +90,18 @@ As of Fedora 45.
 | NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md). Only run by hand so far, not installed |
 | Fingerprint reader | `0a5c:5865` | 🔄 Not working yet | [Needs a third-party driver](docs/fingerprint.md) |
 | Suspend (s2idle) | | ✳️ Works, with high drain | [Loses about 24% of the battery per day](docs/power.md#suspend) (about 1 W) |
-| Webcam, speakers, microphone | | ✅ Works | |
+| Webcam | `0bda:558c` | ✅ Works | Privacy light and physical shutter |
+| IR camera | `0bda:558c` | ✅ Works | Also blocked by the shutter |
+| Speakers, microphone | | ✅ Works | |
+| 3.5 mm jack | | ✅ Works | Tested with headphones, not with a headset microphone |
 | Bluetooth | | ✅ Works | |
 | Keyboard, touchpad | | ✅ Works | |
 | Thunderbolt, DisplayPort over USB-C | | ✅ Works | |
-| Battery status and charging | | ✅ Works | |
+| Battery status and charging | | ✅ Works | Charge limits can be set |
 | Ambient light sensor | | ✅ Works | Did not work on Fedora 43 |
-| IR camera, SD card reader, 3.5 mm jack, HDMI | | ❓ Not tested | |
+| Presence sensor | | ✅ Works | GNOME does not use it. Detects nobody while the camera shutter is closed |
+| SD card reader | `10ec:5264` | ✅ Works | Spring-loaded slot, the card sticks out about 1 mm |
+| HDMI | | ❓ Not tested | |
 
 ## Guides
 

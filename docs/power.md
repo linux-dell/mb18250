@@ -23,9 +23,10 @@ cat /sys/bus/pci/devices/0000:30:00.0/power/runtime_status
 suspends, and the CPU package gets no deeper than PC2. With it stopped, the package
 reached PC8 about 21% of the time.
 
-`pcscd` should start on demand and exit after about a minute. It stayed running because
-GNOME Shell and GNOME Software load the OpenSC module through p11-kit. To see what is
-using it:
+`pcscd` should start on demand and exit after about a minute. By default, GNOME's smart card
+service (`gsd-smartcard`) keeps it running. With that turned off it still stayed running,
+because GNOME Shell and GNOME Software load the OpenSC module through p11-kit. To see what
+is using it:
 
 ```
 sudo ss -xp | grep pcscd
