@@ -59,6 +59,33 @@ DRI_PRIME=pci-0000_30_00_0 <program>
 
 Not tested: external displays, long loads, video and games.
 
+### Speed compared with NVIDIA's driver
+
+NVIDIA's driver is clearly faster. Measured with `clpeak` (Vulkan) and `glmark2`, on AC
+power with the performance profile:
+
+| Test | nouveau, Mesa 26.3.2 | NVIDIA 620.85.02 | NVIDIA is |
+|---|---|---|---|
+| OpenGL 3840x2160 off-screen, `terrain` | 802 FPS | 1335 FPS | 1.7 times as fast |
+| OpenGL 3840x2160 off-screen, `refract` | 1569 FPS | 3935 FPS | 2.5 times as fast |
+| Single precision | 33.1 TFLOPS | 57.9 TFLOPS | 1.7 times as fast |
+| Half precision | 46.7 TFLOPS | 58.9 TFLOPS | 1.3 times as fast |
+| Matrix, fp16 | 155 TFLOPS | 231 TFLOPS | 1.5 times as fast |
+| Matrix, int8 | 313 TOPS | 463 TOPS | 1.5 times as fast |
+| Double precision | 1.18 TFLOPS | 1.18 TFLOPS | the same |
+| Memory bandwidth | 745 GB/s | 837 GB/s | 1.1 times as fast |
+
+These are short, single runs. The kernels were different too: 7.2.11 on Fedora Live with
+nouveau, 7.3.9 on the installed system with NVIDIA's driver.
+
+With the NVIDIA Vulkan driver hidden, as described above, a Vulkan benchmark tests the
+Intel GPU. Choose the NVIDIA GPU, and check the device name in the output:
+
+```
+VK_LOADER_DRIVERS_SELECT="*nvidia*" clpeak --vulkan
+__NV_PRIME_RENDER_OFFLOAD=1 glmark2-es2-wayland --off-screen --size 3840x2160 -b terrain -b refract
+```
+
 ## Driver updates
 
 The driver is `akmod-nvidia` from [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA),

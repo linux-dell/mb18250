@@ -107,7 +107,7 @@ As of Fedora 45.
 
 - [Power use](docs/power.md): cut idle power from about 21 W to 14 W
 - [NVIDIA](docs/nvidia.md): 3-second app startup, running apps on the NVIDIA GPU, driver updates, CUDA
-- [5G modem](docs/wwan.md): unlocking it, modem disappearing
+- [5G modem](docs/wwan.md): unlocking it, modem disappearing, slow shutdown
 - [Fingerprint reader](docs/fingerprint.md): research only, not installed
 - [NFC](docs/nfc.md): turning it on, and where to hold the card
 - [Flatpak password prompt after suspend](docs/flatpak-prompt.md)

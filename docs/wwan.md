@@ -20,8 +20,9 @@ unlock after a real resume has not been seen yet, because the modem stayed unloc
 time.
 
 On Fedora 45 Live, the current version of the script was online at the first attempt after
-a cold boot (2 of 2) and after a modem reset (10 of 10). It has not been tested on the
-installed system yet.
+a cold boot (2 of 2) and after a modem reset (10 of 10). On the installed system it was
+online about 3 seconds after the unlock (tested once, after a full power off). To update
+from an older version, run `sudo ./install.sh --force`.
 
 **Slot 2 shown as active and empty?** That is only a display error. The SIM card in slot 1
 is in use and works, see
@@ -96,6 +97,18 @@ echo on | sudo tee /sys/bus/pci/devices/0000:82:00.0/power/control
 A udev rule that sets `power/control` to `on` when the PCI device is added does **not**
 work. The `mhi_pci_generic` driver sets it back to `auto` once the modem is ready. After a
 failure the driver itself sets it to `on`, which can make such a rule look effective.
+
+## Shutting down waits 45 seconds for ModemManager
+
+**Problem:** 5 of the last 6 shutdowns waited 45 seconds, until systemd killed
+ModemManager.
+
+**Cause:** a bug in ModemManager 1.24.2, fixed in its development version. Its helper
+`mbim-proxy` is stopped too early.
+
+**Fix:** add `KillMode=mixed` to the service, see
+[Known issues](https://github.com/linux-dell/wwan-dw5934e#known-issues) in
+wwan-dw5934e. ModemManager then stopped in less than 0.1 seconds in a real shutdown.
 
 ## Repeated DMAR errors in the kernel log
 
