@@ -54,9 +54,9 @@ As of Fedora 45.
 | Internal display, 120 Hz with PSR2 | | ✅ Works | [No setup needed](docs/power.md#display-psr2) |
 | NVIDIA graphics | `10de:2c38` | ☑️ Works with the RPM Fusion driver | [Driver, and a fix for slow app startup](docs/nvidia.md) |
 | Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ Works | `iwlwifi` |
-| Ethernet (Intel I226-LM) | `8086:125b` | ❓ Worked with default settings, not retested since | [Power saving change](docs/power.md#ethernet) |
+| Ethernet (Intel I226-LM) | `8086:125b` | ❓ Worked with default settings, not retested with a cable since; dropped off once | [Power saving change](docs/power.md#ethernet) |
 | 5G modem (DW5934e) | `105b:e11d` | ❗ Works with extra software, but sometimes drops off until a reboot | [Setup and known problem](docs/wwan.md) |
-| Smart card | `0a5c:5865` | ✳️ Works | [Stops the CPU from idling deeply](docs/power.md#smart-card-service) |
+| Smart card | `0a5c:5865` | ✳️ Works | [By default its service keeps the CPU out of deep idle states and wastes power; fix included](docs/power.md#smart-card-service) |
 | NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md). Only run by hand so far, not installed |
 | Fingerprint reader | `0a5c:5865` | 🔄 Not working yet | [Needs a third-party driver](docs/fingerprint.md) |
 | Suspend (s2idle) | | ✳️ Works, with high drain | [Loses about 24% of the battery per day](docs/power.md#suspend) (about 1 W) |

@@ -60,6 +60,11 @@ systemctl --user unmask org.gnome.SettingsDaemon.Smartcard.target
 
 ## Ethernet
 
+> [!IMPORTANT]
+> On this laptop the Ethernet adapter has dropped off once with this change in place
+> (details below). The cause is unknown, and the change is not necessarily to blame, but
+> think carefully before using the code in this section.
+
 **Problem:** by default the Intel I226-LM never goes to sleep, even with no cable plugged
 in, because its runtime power management is off (`power/control` is `on`). This costs about
 1 W.
@@ -81,6 +86,24 @@ cat /sys/bus/pci/devices/0000:85:00.0/power/runtime_status
 default setting. If it misbehaves, suspect this rule first. When the adapter wakes, kernel
 7.3.9 logs a warning (`RTNL: assertion failed`, from `__igc_resume`). No crash has followed
 so far.
+
+**Dropped off once.** On 20 December 2026, about 26 seconds after boot, the adapter failed
+to wake from power saving and disappeared:
+
+```
+pcieport 0000:80:1d.0: Data Link Layer Link Active not set in 100 msec
+```
+
+A normal reboot did not bring it back: the adapter was not detected at all. A full shutdown
+did. In the logs, which go back to April 2026, this is the only such error on this port,
+across about 40 boots before the rule was added and six fine boots after. Whether the rule is
+to blame is not known. Without it the adapter never uses runtime power saving, but the 5G
+modem fails in the same way on a different port (see [5G modem](wwan.md)). The rule is
+being kept while this is watched. To check after a boot or resume:
+
+```
+journalctl -k -b | grep '80:1d.0: Data Link'
+```
 
 **Undo** (the PCI address may differ):
 
@@ -112,13 +135,18 @@ compared with a Dell Pro Max 16 Premium (MA16250), also on Fedora 45:
 asleep, more than twice as much as the 16-inch model. The hardware is quite different, so
 some gap is expected. Each figure comes from a single test.
 
-The cause is unknown. Two shorter tests rule out some suspects:
+The cause is unknown. Other tests rule out some suspects:
 
 | Test | Average power | Smart card chip | 5G modem |
 |---|---|---|---|
 | 2 hours | 1.07 W | awake | working |
 | 3.1 hours | 0.97 W | suspended | crashed |
 | 21.6 hours | 0.94 W | suspended | connected |
+| 12.2 hours | 0.96 W | suspended | connected, D3cold off |
+
+In the last test the modem was kept out of D3cold (`d3cold_allowed` set to `0`), which is
+being tried against [the modem dropping off](wwan.md). That was the only change from the
+21.6-hour test, and the difference is within measurement error.
 
 Neither the smart card chip nor the 5G modem makes much difference. Things not ruled out are
 the NVIDIA GPU (the driver's S0ix power management is off by default), Ethernet and the
