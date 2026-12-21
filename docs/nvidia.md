@@ -61,8 +61,8 @@ Not tested: external displays, long loads, video and games.
 
 ### Speed compared with NVIDIA's driver
 
-NVIDIA's driver is clearly faster. Measured with `clpeak` (Vulkan) and `glmark2`, on AC
-power with the performance profile:
+NVIDIA's driver is clearly faster, except in the Vulkan window test. Measured with `clpeak`
+(Vulkan), `glmark2` and `vkmark`, on AC power with the performance profile:
 
 | Test | nouveau, Mesa 26.3.2 | NVIDIA 620.85.02 | NVIDIA is |
 |---|---|---|---|
@@ -74,6 +74,10 @@ power with the performance profile:
 | Matrix, int8 | 313 TOPS | 463 TOPS | 1.5 times as fast |
 | Double precision | 1.18 TFLOPS | 1.18 TFLOPS | the same |
 | Memory bandwidth | 745 GB/s | 837 GB/s | 1.1 times as fast |
+| Vulkan 1920x1080 window, `shading` | 2245 FPS | 1190 FPS | about half as fast |
+| Vulkan 1920x1080 window, `desktop` | 2132 FPS | 1234 FPS | about 0.6 times as fast |
+
+Why NVIDIA's driver is slower in the Vulkan window test is unknown.
 
 These are short, single runs. The kernels were different too: 7.2.11 on Fedora Live with
 nouveau, 7.3.9 on the installed system with NVIDIA's driver.
@@ -83,6 +87,7 @@ Intel GPU. Choose the NVIDIA GPU, and check the device name in the output:
 
 ```
 VK_LOADER_DRIVERS_SELECT="*nvidia*" clpeak --vulkan
+VK_LOADER_DRIVERS_SELECT="*nvidia*" vkmark --winsys wayland --size 1920x1080 -p mailbox -b shading:shading=phong -b desktop
 __NV_PRIME_RENDER_OFFLOAD=1 glmark2-es2-wayland --off-screen --size 3840x2160 -b terrain -b refract
 ```
 
