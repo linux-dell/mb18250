@@ -73,8 +73,9 @@ As of Fedora 45.
 | ✅ | Works out of the box |
 | ✳️ | Works, but worth a look, for example something to optimise |
 | ☑️ | Works after extra steps, such as installing a driver or running a script |
-| ❗ | Works, but with a problem that seriously affects use |
-| 🔄 | Work in progress |
+| ❗ | Works, but with a problem that affects use |
+| **⚠️** | **Needs action from the user to avoid a problem** |
+| 🔄 | Work in progress by us |
 | ❌ | Does not work, or no solution found yet |
 | ❓ | Unknown or not tested |
 
@@ -88,7 +89,7 @@ As of Fedora 45.
 | 5G modem (DW5934e) | `105b:e11d` | ❗ Works with extra software, but sometimes drops off until a reboot | [Setup and known problem](docs/wwan.md) |
 | Smart card | `0a5c:5865` | ✳️ Works | [By default its service keeps the CPU out of deep idle states and wastes power; fix included](docs/power.md#smart-card-service) |
 | NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md). Only run by hand so far, not installed |
-| Fingerprint reader | `0a5c:5865` | 🔄 Not working yet | [Needs a third-party driver](docs/fingerprint.md) |
+| **Fingerprint reader** | **`0a5c:5865`** | **⚠️ Works with a third-party driver, which updates the chip's firmware by itself** | **[Install it with the scripts, not as the repository describes; SELinux fix and update guard included](docs/fingerprint.md)** |
 | Suspend (s2idle) | | ✳️ Works, with high drain | [Loses about 24% of the battery per day](docs/power.md#suspend) (about 1 W) |
 | Webcam | `0bda:558c` | ✅ Works | Privacy light and physical shutter |
 | IR camera | `0bda:558c` | ✅ Works | Also blocked by the shutter |
@@ -102,13 +103,14 @@ As of Fedora 45.
 | Presence sensor | | ✅ Works | GNOME does not use it. Detects nobody while the camera shutter is closed |
 | SD card reader | `10ec:5264` | ✅ Works | Spring-loaded slot, the card sticks out about 1 mm |
 | HDMI | | ❓ Not tested | |
+| NPU | `8086:ad1d` | ❓ Not tested | `intel_vpu` loads its firmware |
 
 ## Guides
 
 - [Power use](docs/power.md): cut idle power from about 21 W to 14 W
 - [NVIDIA](docs/nvidia.md): 3-second app startup, running apps on the NVIDIA GPU, driver updates, CUDA
 - [5G modem](docs/wwan.md): unlocking it, modem disappearing, slow shutdown
-- [Fingerprint reader](docs/fingerprint.md): research only, not installed
+- [Fingerprint reader](docs/fingerprint.md): third-party driver, firmware update, SELinux fix and update guard
 - [NFC](docs/nfc.md): turning it on, and where to hold the card
 - [Flatpak password prompt after suspend](docs/flatpak-prompt.md)
 

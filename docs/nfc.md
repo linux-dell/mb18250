@@ -3,6 +3,9 @@
 **Status: works with Broadcom's NFC service.** Tested by running the service by hand. A permanent
 installation and its effect on power use have not been tested.
 
+The test was done with the chip's original firmware, 6.3.40.0. The [fingerprint driver](fingerprint.md)
+updates it to 6.4.62.0; NFC has not been tested since.
+
 The NFC reader is part of Broadcom ControlVault 3 Plus (USB `0a5c:5865`), the same chip that
 handles the [fingerprint reader](fingerprint.md) and smart cards.
 
