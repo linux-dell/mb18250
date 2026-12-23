@@ -88,7 +88,7 @@ As of Fedora 45.
 | Keyboard, touchpad | | ✅ | |
 | Thunderbolt, DisplayPort over USB-C | | ✅ | |
 | Battery status and charging | | ✅ | |
-| Charging limits | | ✅ | GNOME's Preserve Battery Health stops charging at the limit (80% by default). Its "time to full" still counts to 100% |
+| Charging limits | | ✅ | GNOME's Preserve Battery Health uses the levels stored in the BIOS (here: stop at 80%, start again below 70%). A BIOS admin password blocks it: see [firmware-setup](https://github.com/linux-dell/firmware-setup#admin-password-and-battery-charge-limits). GNOME's "time to full" still counts to 100% |
 | Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
 | Presence sensor | | ✅ | GNOME does not use it. Detects nobody while the camera shutter is closed |
 | SD card reader | `10ec:5264` | ✅ | Spring-loaded slot, the card sticks out about 1 mm |
