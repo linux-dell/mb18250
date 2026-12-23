@@ -25,6 +25,7 @@
 |---|---|
 | CPU | Intel Core Ultra 7 265HX |
 | Memory | 128 GB DDR5, 6400 MT/s, one removable CAMM2 module, non-ECC |
+| Storage | KIOXIA XG10d 512 GB (factory) + Crucial T500 4 TB (added), both PCIe 4.0 x4. Four M.2 slots: two on the CPU, PCIe 5.0 x4, both in use; two on the chipset, empty and untested |
 | GPUs | Intel (drives the internal display) + NVIDIA RTX PRO 5000 Blackwell Laptop, 24 GB |
 | Display | 18-inch LCD, 2560x1600, 120 Hz, non-touch |
 | Camera | With IR, privacy light and physical shutter |
@@ -78,7 +79,7 @@ As of Fedora 45.
 | Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
 | NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
 | **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
-| Suspend (s2idle) | | ✳️ | [About 24% of the battery per day](#suspend-high-battery-drain) (about 1 W) |
+| Suspend (s2idle) | | ✳️ | [About 24% of the battery per day](#suspend-high-battery-drain) (about 1 W). [Wakes up by itself with the lid open; fix included](#suspend-wakes-up-by-itself-with-the-lid-open) |
 | Webcam | `0bda:558c` | ✅ | Privacy light and physical shutter |
 | IR camera | `0bda:558c` | ✅ | Also blocked by the shutter |
 | Speakers, microphone | | ✅ | |
@@ -172,6 +173,21 @@ for good.
 
 **Solution:** the scripts fix this without weakening the SELinux policy. Details:
 [SELinux denials](docs/fingerprint.md#selinux-denials).
+
+### Fans: start and stop when idle
+
+The fans start and stop every few seconds when idle. This is not caused by Linux: it also
+happens on Windows.
+
+### Suspend: wakes up by itself with the lid open
+
+**Problem:** asleep with the lid open, the touchpad wakes the laptop without being touched.
+GNOME then keeps it awake for 15 minutes before it sleeps again, so on battery this repeats
+all day.
+
+**Solution:** stop the touchpad from waking the laptop with one udev rule. Opening the lid
+and the keyboard still wake it. Details:
+[Power use](docs/power.md#touchpad-wakes-the-laptop-with-the-lid-open).
 
 ### Suspend: high battery drain
 

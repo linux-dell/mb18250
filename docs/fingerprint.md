@@ -38,8 +38,17 @@ has Fedora 45 packages:
 
 The firmware files in the 6.4.372 package are identical to those in
 [Broadcom's own download](https://packages.broadcom.com/artifactory/dell-controlvault-drivers/)
-of the same version. The repository's maintainer notes that support for this chip is
-experimental and that they have no such device to test on.
+and in Dell's Ubuntu package of the same version
+(`6.4.372-6.4.062.0-0ubuntu1~24.04.1~oem4`, from Dell's online archive for its preinstalled
+Ubuntu). The driver library is identical to Dell's, and comes from the same build as
+Broadcom's. Unlike Dell's package, the COPR package does not update the firmware when it is
+installed.
+
+> [!NOTE]
+> Last checked on 2026-12-24.
+
+The repository's maintainer notes that support for this chip is experimental and that they
+have no such device to test on.
 
 The open-source driver
 [artpej/libfprint-broadcom-cv3plus](https://github.com/artpej/libfprint-broadcom-cv3plus)

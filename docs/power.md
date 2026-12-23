@@ -154,6 +154,37 @@ Neither the smart card chip nor the 5G modem makes much difference. Things not r
 the NVIDIA GPU (the driver's S0ix power management is off by default), Ethernet and the
 128 GB of memory.
 
+## Touchpad wakes the laptop with the lid open
+
+**Problem:** asleep with the lid open, the laptop wakes up by itself, without anyone touching
+it. The wake comes from the touchpad's interrupt (`VEN_0488:00`). It happened after 22 to
+33 minutes, and sometimes a few seconds after going to sleep. GNOME then keeps the laptop
+awake for 15 minutes before it suspends again, so on battery this repeats all day: in one
+case the battery went from 80% to 55% in about 7 hours. Why the touchpad sends an interrupt
+is not known.
+
+With the lid closed this did not happen: the laptop slept for 9 hours 41 minutes without
+waking.
+
+**Fix:** stop the touchpad from waking the laptop. Create
+`/etc/udev/rules.d/80-touchpad-no-wakeup.rules`, then reboot:
+
+```
+ACTION=="bind", SUBSYSTEM=="i2c", KERNEL=="i2c-VEN_0488:00", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
+```
+
+**Result:** with touchpad wakeup turned off by hand, the laptop slept with the lid open for
+15 hours 22 minutes without waking. To check after a reboot, this should print `disabled`:
+
+```
+cat /sys/bus/i2c/devices/i2c-VEN_0488:00/power/wakeup
+```
+
+**Side effect:** touching the touchpad no longer wakes the laptop. The keyboard and opening
+the lid still do.
+
+**Undo:** delete the file and reboot.
+
 ## Display (PSR2)
 
 PSR2 (Panel Self Refresh) lets the panel show a still image from its own memory, so the
