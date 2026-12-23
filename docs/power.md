@@ -170,7 +170,7 @@ waking.
 `/etc/udev/rules.d/80-touchpad-no-wakeup.rules`, then reboot:
 
 ```
-ACTION=="bind", SUBSYSTEM=="i2c", KERNEL=="i2c-VEN_0488:00", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
+ACTION=="add|bind", SUBSYSTEM=="i2c", KERNEL=="i2c-VEN_0488:00", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
 ```
 
 **Result:** with touchpad wakeup turned off by hand, the laptop slept with the lid open for
