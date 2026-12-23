@@ -77,7 +77,7 @@ As of Fedora 45.
 | Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
 | Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ | `iwlwifi` |
 | Bluetooth | | ✅ | |
-| 5G modem (DW5934e) | `105b:e11d` | ❗ | Needs an [unlock script](#5g-modem-locked). [Sometimes drops off until a restart](#5g-modem-drops-off-until-a-restart). [Slow shutdown](#5g-modem-shutting-down-takes-45-seconds) |
+| 5G modem (DW5934e) | `105b:e11d` | ❗ 🔄 | Needs an [unlock script](#5g-modem-locked). [Sometimes drops off until a restart](#5g-modem-drops-off-until-a-restart). [Slow shutdown](#5g-modem-shutting-down-takes-45-seconds) |
 | Suspend (s2idle) | | ✳️ | [About 24% of the battery per day](#suspend-high-battery-drain) (about 1 W). [Wakes up by itself with the lid open; fix included](#suspend-wakes-up-by-itself-with-the-lid-open) |
 | Webcam | `0bda:558c` | ✅ | Privacy light and physical shutter |
 | IR camera | `0bda:558c` | ✅ | Also blocked by the shutter |
@@ -93,8 +93,8 @@ As of Fedora 45.
 | SD card reader | `10ec:5264` | ✅ | Spring-loaded slot, the card sticks out about 1 mm |
 | Ethernet (Intel I226-LM) | `8086:125b` | ❓ | Worked once, not retested with a cable. [Power saving change](docs/power.md#ethernet) |
 | Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
-| NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
-| **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
+| NFC | `0a5c:5865` | ☑️ 🔄 | [Needs Broadcom's service](#nfc-does-not-see-cards) |
+| **Fingerprint reader** | **`0a5c:5865`** | **⚠️** 🔄 | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
 | NPU | `8086:ad1d` | ☑️ | [Needs Intel's NPU compiler](#npu-needs-intels-model-compiler) |
 
 ## Known issues
