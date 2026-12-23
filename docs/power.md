@@ -235,6 +235,38 @@ Upstream report, with video:
 closed in November 2025 because the reporter no longer had the machine, not because a fix
 was confirmed.
 
+## Charging limits
+
+GNOME's Preserve Battery Health works. It uses the start and stop levels stored in the
+BIOS: on the test machine, a start level of 70% and a stop level of 80%. To choose other levels,
+change them in the BIOS setup (Custom charging). Choosing Maximize Charge in GNOME probably
+switches the BIOS charging mode to Standard (from upower's source code, not checked here).
+
+With a BIOS admin password set, Linux cannot change the limits, and GNOME goes back to
+Maximize Charge after every reboot. See
+[firmware-setup](https://github.com/linux-dell/firmware-setup#admin-password-and-battery-charge-limits).
+
+Tested on the test machine:
+
+- A change applies at once, without a reboot. With 50% and 55%, charging stopped at 55%
+  about a minute after reaching it.
+- Plugged in between the levels (78% with 70/80), it does not charge.
+- Plugged in at 96%, 97%, 98% and 99% with 70/80, it does not charge, and the kernel
+  reports the real level. GNOME says "Fully charged", with the real percentage.
+- Whether charging starts again below the start level has not been tested.
+
+To check that the limit is in effect, plug in while the battery is above the stop level:
+`/sys/class/power_supply/BAT0/status` should read `Not charging`. A Dell Pro Max 16 Premium
+at first ignored its limits until they were changed once from Linux; see
+[its notes](https://github.com/linux-dell/ma16250#charging-limits). On this machine the
+limits were first tested after such a change, so it is not known whether it does the same.
+
+Dell accepts start levels from 50% to 95% and stop levels from 55% to 100%, at least 5
+apart. Other values are changed without an error, and GNOME then switches back to Maximize
+Charge by itself.
+
+GNOME's "time to full" counts to 100%, not to the stop level.
+
 ## Open questions
 
 - The CPU package does not reach PC10 when idle.

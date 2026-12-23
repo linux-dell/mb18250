@@ -71,28 +71,30 @@ As of Fedora 45.
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
 | Intel graphics | `8086:7d67` | ✅ | `i915` |
-| Internal display, 120 Hz with PSR2 | | ✅ | [No setup needed](docs/power.md#display-psr2) |
 | NVIDIA graphics | `10de:2c38` | ☑️ | Needs [NVIDIA's driver](#nvidia-fedoras-own-driver-is-slow), and [one setting so apps do not open slowly](#nvidia-apps-take-3-seconds-to-open) |
+| Power modes | | ✅ | Balanced and Performance tested, Power Saver not |
+| Internal display, 120 Hz with PSR2 | | ✅ | [No setup needed](docs/power.md#display-psr2) |
+| Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
 | Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ | `iwlwifi` |
-| Ethernet (Intel I226-LM) | `8086:125b` | ❓ | Worked once, not retested with a cable. [Power saving change](docs/power.md#ethernet) |
+| Bluetooth | | ✅ | |
 | 5G modem (DW5934e) | `105b:e11d` | ❗ | Needs an [unlock script](#5g-modem-locked). [Sometimes drops off until a restart](#5g-modem-drops-off-until-a-restart). [Slow shutdown](#5g-modem-shutting-down-takes-45-seconds) |
-| Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
-| NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
-| **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
 | Suspend (s2idle) | | ✳️ | [About 24% of the battery per day](#suspend-high-battery-drain) (about 1 W). [Wakes up by itself with the lid open; fix included](#suspend-wakes-up-by-itself-with-the-lid-open) |
 | Webcam | `0bda:558c` | ✅ | Privacy light and physical shutter |
 | IR camera | `0bda:558c` | ✅ | Also blocked by the shutter |
+| Presence sensor | | ✅ | GNOME does not use it. Detects nobody while the camera shutter is closed |
 | Speakers, microphone | | ✅ | |
 | 3.5 mm jack | | ✅ | Tested with headphones, not with a headset microphone |
-| Bluetooth | | ✅ | |
 | Keyboard, touchpad | | ✅ | |
-| Thunderbolt, DisplayPort over USB-C | | ✅ | |
 | Battery status and charging | | ✅ | |
-| Charging limits | | ✅ | GNOME's Preserve Battery Health uses the levels stored in the BIOS (here: stop at 80%, start again below 70%). A BIOS admin password blocks it: see [firmware-setup](https://github.com/linux-dell/firmware-setup#admin-password-and-battery-charge-limits). GNOME's "time to full" still counts to 100% |
-| Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
-| Presence sensor | | ✅ | GNOME does not use it. Detects nobody while the camera shutter is closed |
-| SD card reader | `10ec:5264` | ✅ | Spring-loaded slot, the card sticks out about 1 mm |
+| Charging limits | | ✅ | GNOME's Preserve Battery Health works. A BIOS admin password blocks it. See [Charging limits](docs/power.md#charging-limits) |
+| USB-A | | ✅ | |
+| Thunderbolt, DisplayPort over USB-C | | ✅ | |
 | HDMI | | ❓ | |
+| SD card reader | `10ec:5264` | ✅ | Spring-loaded slot, the card sticks out about 1 mm |
+| Ethernet (Intel I226-LM) | `8086:125b` | ❓ | Worked once, not retested with a cable. [Power saving change](docs/power.md#ethernet) |
+| Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
+| NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
+| **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
 | NPU | `8086:ad1d` | ❓ | |
 
 ## Known issues
@@ -198,7 +200,7 @@ every day. A Dell Pro Max 16 Premium on the same Fedora uses about 0.4 W.
 
 ## Guides
 
-- [Power use](docs/power.md): cut idle power from about 21 W to 14 W
+- [Power use](docs/power.md): cut idle power from about 21 W to 14 W, charging limits
 - [NVIDIA](docs/nvidia.md): 3-second app startup, running apps on the NVIDIA GPU, driver updates, CUDA
 - [5G modem](docs/wwan.md): unlocking it, modem disappearing, slow shutdown
 - [Fingerprint reader](docs/fingerprint.md): third-party driver, firmware update, SELinux fix and update guard
