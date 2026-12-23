@@ -95,7 +95,7 @@ As of Fedora 45.
 | Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
 | NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
 | **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
-| NPU | `8086:ad1d` | ❓ | |
+| NPU | `8086:ad1d` | ☑️ | [Needs Intel's NPU compiler](#npu-needs-intels-model-compiler) |
 
 ## Known issues
 
@@ -176,6 +176,14 @@ for good.
 **Solution:** the scripts fix this without weakening the SELinux policy. Details:
 [SELinux denials](docs/fingerprint.md#selinux-denials).
 
+### NPU: needs Intel's model compiler
+
+**Problem:** OpenVINO lists the NPU but cannot compile models for it, because Fedora's
+`intel-npu-driver` does not include the model compiler.
+
+**Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
+version. Details: [NPU](docs/npu.md#setup).
+
 ### Fans: start and stop when idle
 
 The fans start and stop every few seconds when idle. This is not caused by Linux: it also
@@ -206,6 +214,7 @@ every day. A Dell Pro Max 16 Premium on the same Fedora uses about 0.4 W.
 - [Fingerprint reader](docs/fingerprint.md): third-party driver, firmware update, SELinux fix and update guard
 - [NFC](docs/nfc.md): turning it on, and where to hold the card
 - [Flatpak password prompt after suspend](docs/flatpak-prompt.md)
+- [NPU](docs/npu.md): setup, driver tests, and inference speed and power compared with the CPU and GPU
 - [Optional tweaks](docs/tweaks.md): boot screen size
 
 ## Licence
