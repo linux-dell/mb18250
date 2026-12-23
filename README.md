@@ -1,49 +1,21 @@
 # Linux on the Dell Pro Max 18 Plus (MB18250)
 
-Notes from running Fedora on one MB18250: what works, what needed fixing, and how to
-undo each fix.
-
 > Unofficial. Not affiliated with or endorsed by Dell or the Fedora Project.
 
 > [!TIP]
-> Dell officially supports this laptop with its OEM version of Ubuntu 24.04 LTS. If you do
-> not mind which distribution you use, that is the easiest choice. This repository is for
-> everyone else.
+> Dell supports this laptop with its OEM Ubuntu 24.04 LTS image, available from
+> [Dell's official website](https://www.dell.com/support/product-details/en-au/product/dell-pro-max-mb18250-laptop/drivers). **If you use the official image, you likely do not
+> need this repository.**
 
-## Installation
+## Official support
 
-> [!IMPORTANT]
-> Before installing Fedora 45, set the storage mode in the BIOS setup to **AHCI/NVMe**. With
-> **RAID On** (Intel RST with VMD), the installer does not see any SSD.
-
-The setting is called **SATA/NVMe Operation**. You may need to turn on
-**Advanced Setup** in the top left of the BIOS setup to see this option.
-
-**If Windows is already installed** with RAID On, it may fail to boot after switching to
-AHCI/NVMe, with `INACCESSIBLE_BOOT_DEVICE` (0x7B). This was not tested, because this laptop
-has no Windows. If it happens, switching back should make it boot again. **Always have your
-BitLocker recovery key ready before touching storage / firmware / booting settings.**
-
-With AHCI/NVMe, nothing else special is needed. Fedora Workstation installed normally and
-booted straight away, with no workarounds. The rest of this repository is about what comes
-after.
-
-### Why RAID On does not work
-
-The Fedora 45 Workstation image has kernel 7.2.11, which cannot set up this laptop's VMD
-controller (`8086:ad0b`), so the SSDs behind it never appear:
-
-```
-vmd 0000:00:0e.0: Unknown Bus Offset Setting (3)
-```
-
-Newer kernels can. This laptop's own Fedora was installed with AHCI/NVMe. Now on Fedora 45
-with kernel 7.3.9, it also boots after switching to RAID On, without rebuilding the
-initramfs. Even so, AHCI/NVMe is the safer choice: with RAID On, the Fedora 45 image cannot
-be used to repair the system, and older kernels in the boot menu may not find the SSDs
-either.
-
-The power figures in this repository were all measured with AHCI/NVMe.
+| | | | |
+|---|---|---|---|
+| Ubuntu | Certified | Core Ultra 5 245HX, 128 GB, Intel graphics only | [202505-36751](https://ubuntu.com/certified/202505-36751) |
+| | | Core Ultra 7 265HX, 32 GB, NVIDIA GPU (`10de:2d39`) | [202505-36752](https://ubuntu.com/certified/202505-36752) |
+| | | Core Ultra 9 285HX, 64 GB, NVIDIA GPU (`10de:2c39`) | [202505-36753](https://ubuntu.com/certified/202505-36753) |
+| | | Core Ultra 7 265HX, Intel graphics only | [202605-38796](https://ubuntu.com/certified/202605-38796) |
+| RHEL | Certified | RHEL 9.6 – 9.x | [284327](https://catalog.redhat.com/hardware/system/detail/284327) |
 
 ## Test machine
 
@@ -54,8 +26,10 @@ The power figures in this repository were all measured with AHCI/NVMe.
 | CPU | Intel Core Ultra 7 265HX |
 | Memory | 128 GB DDR5, 6400 MT/s, one removable CAMM2 module, non-ECC |
 | GPUs | Intel (drives the internal display) + NVIDIA RTX PRO 5000 Blackwell Laptop, 24 GB |
-| Display | 18-inch LCD, 2560x1600, 120 Hz, non-touch, with IR camera |
-| Palm rest | Fingerprint reader, smart card, NFC (ControlVault 3 Plus) |
+| Display | 18-inch LCD, 2560x1600, 120 Hz, non-touch |
+| Camera | With IR, privacy light and physical shutter |
+| Palm rest | Fingerprint reader, smart card and NFC reader (Broadcom ControlVault 3 Plus) |
+| 5G modem | Dell DW5934e (Foxconn) |
 | Battery | 6-cell, 96 Wh, Long Life Cycle (LCL) |
 | Charger | 280 W USB-C |
 | BIOS | 2.5.0 (2026-01-26), Secure Boot enabled |
@@ -63,6 +37,19 @@ The power figures in this repository were all measured with AHCI/NVMe.
 | NVIDIA driver | 620.85.02 (open kernel module) from RPM Fusion |
 
 Last checked: 2026-12-21. Other configurations and versions may behave differently.
+
+> [!NOTE]
+> The tests use Fedora, but this repository prefers solutions that work on any
+> distribution.
+
+## OS installation
+
+Fedora 45 Workstation only installs in AHCI/NVMe mode.
+
+> [!TIP]
+> See
+> [firmware-setup](https://github.com/linux-dell/firmware-setup#storage-mode-satanvme-operation)
+> for details, **especially if Windows is installed**.
 
 ## Hardware status
 
@@ -78,32 +65,120 @@ As of Fedora 45.
 | 🔄 | Work in progress by us |
 | ❌ | Does not work, or no solution found yet |
 | ❓ | Unknown or not tested |
+| ➖ | Not supported / not applicable |
 
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
-| Intel graphics | `8086:7d67` | ✅ Works | `i915` |
-| Internal display, 120 Hz with PSR2 | | ✅ Works | [No setup needed](docs/power.md#display-psr2) |
-| NVIDIA graphics | `10de:2c38` | ☑️ Works with the RPM Fusion driver | [Driver, and a fix for slow app startup](docs/nvidia.md). Basic rendering also works [without it](docs/nvidia.md#without-the-nvidia-driver) |
-| Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ Works | `iwlwifi` |
-| Ethernet (Intel I226-LM) | `8086:125b` | ❓ Worked with default settings, not retested with a cable since; dropped off once | [Power saving change](docs/power.md#ethernet) |
-| 5G modem (DW5934e) | `105b:e11d` | ❗ Works with extra software, but sometimes drops off until a reboot | [Setup and known problem](docs/wwan.md) |
-| Smart card | `0a5c:5865` | ✳️ Works | [By default its service keeps the CPU out of deep idle states and wastes power; fix included](docs/power.md#smart-card-service) |
-| NFC | `0a5c:5865` | ☑️ Works with Broadcom's service | [Setup, and where to hold the card](docs/nfc.md). Only run by hand so far, not installed |
-| **Fingerprint reader** | **`0a5c:5865`** | **⚠️ Works with a third-party driver, which updates the chip's firmware by itself** | **[Install it with the scripts, not as the repository describes; SELinux fix and update guard included](docs/fingerprint.md)** |
-| Suspend (s2idle) | | ✳️ Works, with high drain | [Loses about 24% of the battery per day](docs/power.md#suspend) (about 1 W) |
-| Webcam | `0bda:558c` | ✅ Works | Privacy light and physical shutter |
-| IR camera | `0bda:558c` | ✅ Works | Also blocked by the shutter |
-| Speakers, microphone | | ✅ Works | |
-| 3.5 mm jack | | ✅ Works | Tested with headphones, not with a headset microphone |
-| Bluetooth | | ✅ Works | |
-| Keyboard, touchpad | | ✅ Works | |
-| Thunderbolt, DisplayPort over USB-C | | ✅ Works | |
-| Battery status and charging | | ✅ Works | Charge limits can be set |
-| Ambient light sensor | | ✅ Works | Did not work on Fedora 43 |
-| Presence sensor | | ✅ Works | GNOME does not use it. Detects nobody while the camera shutter is closed |
-| SD card reader | `10ec:5264` | ✅ Works | Spring-loaded slot, the card sticks out about 1 mm |
-| HDMI | | ❓ Not tested | |
-| NPU | `8086:ad1d` | ❓ Not tested | `intel_vpu` loads its firmware |
+| Intel graphics | `8086:7d67` | ✅ | `i915` |
+| Internal display, 120 Hz with PSR2 | | ✅ | [No setup needed](docs/power.md#display-psr2) |
+| NVIDIA graphics | `10de:2c38` | ☑️ | Needs [NVIDIA's driver](#nvidia-fedoras-own-driver-is-slow), and [one setting so apps do not open slowly](#nvidia-apps-take-3-seconds-to-open) |
+| Wi-Fi 7 (Intel BE200) | `8086:272b` | ✅ | `iwlwifi` |
+| Ethernet (Intel I226-LM) | `8086:125b` | ❓ | Worked once, not retested with a cable. [Power saving change](docs/power.md#ethernet) |
+| 5G modem (DW5934e) | `105b:e11d` | ❗ | Needs an [unlock script](#5g-modem-locked). [Sometimes drops off until a restart](#5g-modem-drops-off-until-a-restart). [Slow shutdown](#5g-modem-shutting-down-takes-45-seconds) |
+| Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
+| NFC | `0a5c:5865` | ☑️ | [Needs Broadcom's service](#nfc-does-not-see-cards) |
+| **Fingerprint reader** | **`0a5c:5865`** | **⚠️** | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
+| Suspend (s2idle) | | ✳️ | [About 24% of the battery per day](#suspend-high-battery-drain) (about 1 W) |
+| Webcam | `0bda:558c` | ✅ | Privacy light and physical shutter |
+| IR camera | `0bda:558c` | ✅ | Also blocked by the shutter |
+| Speakers, microphone | | ✅ | |
+| 3.5 mm jack | | ✅ | Tested with headphones, not with a headset microphone |
+| Bluetooth | | ✅ | |
+| Keyboard, touchpad | | ✅ | |
+| Thunderbolt, DisplayPort over USB-C | | ✅ | |
+| Battery status and charging | | ✅ | |
+| Charging limits | | ✅ | |
+| Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
+| Presence sensor | | ✅ | GNOME does not use it. Detects nobody while the camera shutter is closed |
+| SD card reader | `10ec:5264` | ✅ | Spring-loaded slot, the card sticks out about 1 mm |
+| HDMI | | ❓ | |
+| NPU | `8086:ad1d` | ❓ | |
+
+## Known issues
+
+### NVIDIA: Fedora's own driver is slow
+
+**Problem:** Fedora's own driver (`nouveau`) runs the GPU, but is up to 2.5 times slower than
+NVIDIA's driver in most tests, and has no CUDA.
+
+**Solution:** install NVIDIA's driver from RPM Fusion. Details: [NVIDIA](docs/nvidia.md).
+
+### NVIDIA: apps take 3 seconds to open
+
+**Problem:** with NVIDIA's driver, apps that use Vulkan, including all GTK4 apps, take about
+3 seconds to open while the NVIDIA GPU is asleep.
+
+**Solution:** hide NVIDIA's Vulkan driver by default with one setting. Details:
+[NVIDIA](docs/nvidia.md#apps-take-3-seconds-to-open).
+
+### 5G modem: locked
+
+**Problem:** the modem's radio is locked, and Fedora has no script to unlock it, so it cannot
+connect.
+
+**Solution:** install the unlock script from
+[wwan-dw5934e](https://github.com/linux-dell/wwan-dw5934e). Details:
+[5G modem](docs/wwan.md#not-working-out-of-the-box).
+
+### 5G modem: drops off until a restart
+
+**Problem:** the modem sometimes fails to wake up, and is gone until the next restart.
+
+**Solution:** none yet. A workaround is being tested. Details:
+[5G modem](docs/wwan.md#modem-disappears-until-the-next-boot).
+
+### 5G modem: shutting down takes 45 seconds
+
+**Problem:** shutting down often waits 45 seconds for ModemManager.
+
+**Solution:** change one setting of the ModemManager service. Details:
+[5G modem](docs/wwan.md#shutting-down-waits-45-seconds-for-modemmanager).
+
+### Smart card: wastes power
+
+**Problem:** GNOME keeps the smart card service running, which keeps the reader and the CPU
+from going into deep idle states. This costs about 6 W when idle.
+
+**Solution:** let the service start only when needed. Details:
+[Power use](docs/power.md#smart-card-service).
+
+### NFC: does not see cards
+
+**Problem:** the reader lists cards but never sees one, because its radio stays off until
+Broadcom's own NFC service turns it on, and Fedora does not include that service.
+
+**Solution:** run Broadcom's service. It is closed source, and has only been run by hand so
+far. Details: [NFC](docs/nfc.md).
+
+### Fingerprint reader: no driver in Fedora
+
+**Problem:** Fedora has no driver for it. The only driver that works is a third-party one.
+
+**Solution:** install it from a COPR repository, with the scripts in this repository.
+Details: [Fingerprint reader](docs/fingerprint.md).
+
+### Fingerprint reader: firmware updates by itself
+
+**Problem:** the driver updates the chip's firmware by itself whenever it starts, also after
+a package update. An interrupted update, for example by shutting down, could damage the chip
+for good.
+
+**Solution:** the scripts block firmware updates until you start one on purpose. Details:
+[Firmware guard](docs/fingerprint.md#firmware-guard).
+
+### Fingerprint reader: blocked by SELinux
+
+**Problem:** with SELinux enforcing, the driver is blocked from some of its files.
+
+**Solution:** the scripts fix this without weakening the SELinux policy. Details:
+[SELinux denials](docs/fingerprint.md#selinux-denials).
+
+### Suspend: high battery drain
+
+**Problem:** asleep, the laptop uses about 1 W, so it loses about a quarter of its battery
+every day. A Dell Pro Max 16 Premium on the same Fedora uses about 0.4 W.
+
+**Solution:** none yet. Details: [Power use](docs/power.md#suspend).
 
 ## Guides
 
@@ -113,13 +188,7 @@ As of Fedora 45.
 - [Fingerprint reader](docs/fingerprint.md): third-party driver, firmware update, SELinux fix and update guard
 - [NFC](docs/nfc.md): turning it on, and where to hold the card
 - [Flatpak password prompt after suspend](docs/flatpak-prompt.md)
-
-## Optional tweaks
-
-Not fixes, just preferences:
-
-- [Boot screen size](docs/tweaks.md#boot-screen-size-plymouth): very small by default, very
-  large at 2x, nothing in between
+- [Optional tweaks](docs/tweaks.md): boot screen size
 
 ## Licence
 
