@@ -1,5 +1,10 @@
 # NPU
 
+> [!CAUTION]
+> OpenVINO has telemetry turned on by default: every program that imports it sends usage
+> data to Intel through Google Analytics. See
+> [Turn off OpenVINO telemetry](https://github.com/linux-dell/npu-intel-3720#turn-off-openvino-telemetry).
+
 **Status: works on Fedora 45 after one extra step.** The NPU (Intel NPU 3720, "Intel AI
 Boost", PCI `8086:ad1d`) passes Intel's driver tests and runs inference through OpenVINO
 at its full clock in every power mode. On this laptop it is faster than the integrated
@@ -9,8 +14,8 @@ GPU and uses less power.
 
 The kernel driver (`intel_vpu`), the firmware and the user-space driver are all in
 Fedora; only the model compiler is missing. Without it OpenVINO lists the NPU, but cannot
-compile models for it. The steps, the test scripts used below and a note on OpenVINO's
-telemetry are in [npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
+compile models for it. The steps, the test scripts used below and how to turn off
+OpenVINO's telemetry are in [npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
 
 Tested with:
 

@@ -95,7 +95,11 @@ As of Fedora 45.
 | Smart card | `0a5c:5865` | ✳️ | [Its service wastes power; fix included](#smart-card-wastes-power) |
 | NFC | `0a5c:5865` | ☑️ 🔄 | [Needs Broadcom's service](#nfc-does-not-see-cards) |
 | **Fingerprint reader** | **`0a5c:5865`** | **⚠️** 🔄 | **Needs a [third-party driver](#fingerprint-reader-no-driver-in-fedora), which [updates the chip's firmware by itself](#fingerprint-reader-firmware-updates-by-itself)** |
-| NPU | `8086:ad1d` | ☑️ | [Needs Intel's NPU compiler](#npu-needs-intels-model-compiler) |
+| **NPU** | `8086:ad1d` | **⚠️ Privacy warning** | **[See below](#npu)** |
+
+## AI capability
+
+See [benchmark](docs/npu.md#inference).
 
 ## Known issues
 
@@ -176,13 +180,16 @@ for good.
 **Solution:** the scripts fix this without weakening the SELinux policy. Details:
 [SELinux denials](docs/fingerprint.md#selinux-denials).
 
-### NPU: needs Intel's model compiler
+### NPU
 
 **Problem:** OpenVINO lists the NPU but cannot compile models for it, because Fedora's
-`intel-npu-driver` does not include the model compiler.
+`intel-npu-driver` does not include the model compiler. Also, OpenVINO sends telemetry by
+default.
 
 **Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
-version. Details: [NPU](docs/npu.md#setup).
+version, and turn off OpenVINO's telemetry. Steps:
+[npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup). Results:
+[NPU](docs/npu.md).
 
 ### Fans: start and stop when idle
 
