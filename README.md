@@ -84,7 +84,7 @@ As of Fedora 45.
 | Presence sensor | | ✅ | GNOME does not use it. Detects nobody while the camera shutter is closed |
 | Speakers, microphone | | ✅ | |
 | 3.5 mm jack | | ✅ | Tested with headphones, not with a headset microphone |
-| Keyboard, touchpad | | ✅ | |
+| Keyboard, touchpad | | ✳️ | GNOME Calculator ignores the CE and ± keys. See [Keyboard](docs/keyboard.md#calculator-keys) |
 | Battery status and charging | | ✅ | |
 | Charging limits | | ✅ | GNOME's Preserve Battery Health works. A BIOS admin password blocks it. See [Charging limits](docs/power.md#charging-limits) |
 | USB-A | | ✅ | |
@@ -220,6 +220,7 @@ every day. A Dell Pro Max 16 Premium on the same Fedora uses about 0.4 W.
 - [5G modem](docs/wwan.md): unlocking it, modem disappearing, slow shutdown
 - [Fingerprint reader](docs/fingerprint.md): third-party driver, firmware update, SELinux fix and update guard
 - [NFC](docs/nfc.md): turning it on, and where to hold the card
+- [Keyboard](docs/keyboard.md): calculator keys
 - [Flatpak password prompt after suspend](docs/flatpak-prompt.md)
 - [NPU](docs/npu.md): setup, driver tests, and inference speed and power compared with the CPU and GPU
 - [Optional tweaks](docs/tweaks.md): boot screen size
