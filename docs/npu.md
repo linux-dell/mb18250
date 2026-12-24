@@ -8,16 +8,9 @@ GPU and uses less power.
 ## Setup
 
 The kernel driver (`intel_vpu`), the firmware and the user-space driver are all in
-Fedora. The model compiler is not: Fedora's `intel-npu-driver` package does not include
-`libnpu_driver_compiler.so`, so OpenVINO lists the NPU but cannot compile models for it.
-Intel ships the library in the `intel-driver-compiler-npu` package of its
-[linux-npu-driver](https://github.com/intel/linux-npu-driver/releases) releases, built
-for Ubuntu. Take it from the release of the same version as Fedora's driver (1.32.0) and
-point `LD_LIBRARY_PATH` at its folder; nothing has to be installed system-wide.
-
-The tests below used the library this way. Running without it was not tried on this
-laptop; on a Dell Pro Max 16 Premium with the same Fedora package, compiling fails with
-`ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`.
+Fedora; only the model compiler is missing. Without it OpenVINO lists the NPU, but cannot
+compile models for it. The steps, the test scripts used below and a note on OpenVINO's
+telemetry are in [npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
 
 Tested with:
 
@@ -34,8 +27,9 @@ Tested with:
 
 On the first driver load after boot, the NPU starts at 733 MHz while busy and reaches
 1600 MHz, the maximum, within about 3 seconds. It does not stay at 733 MHz, so the
-driver does not need to be loaded again. (An Alienware 18 Area-51 with the same NPU stays
-at 733 MHz until then.)
+driver does not need to be loaded again. An Alienware 18 Area-51 with the same NPU stays
+at 733 MHz until its driver is loaded again: see
+[NPU at 733 MHz after boot](https://github.com/linux-dell/npu-intel-3720#npu-at-733-mhz-after-boot).
 
 ## Driver tests
 
@@ -79,15 +73,10 @@ nothing running. Ranges are over the 3 runs.
   Balanced mode; integrated GPU 750–800 ms, or about 1.3 s on battery in Balanced mode.
   From the cache: NPU about 20–40 ms, integrated GPU about 200–390 ms.
 
-## Measuring power with the NVIDIA GPU
+## The NVIDIA GPU
 
-Two things wake the NVIDIA GPU and add about 10 W to the battery power, and a few watts
-to the CPU package power, while a benchmark runs:
-
-- `nvidia-smi`. Called every second, it also keeps the GPU awake.
-- OpenVINO's GPU device: it loads every OpenCL driver, NVIDIA's included. To load only
-  Intel's, run it with `OCL_ICD_FILENAMES` set to the library named in
-  `/etc/OpenCL/vendors/intel.icd` and `OCL_ICD_VENDORS=/nonexistent`.
-
-To see whether the NVIDIA GPU is awake without waking it, read
-`/sys/bus/pci/devices/0000:30:00.0/power/runtime_status` (`suspended` or `active`).
+The NVIDIA GPU is not tested: OpenVINO does not support it. It must stay asleep while
+measuring, because an awake one adds about 10 W to the battery power and a few watts to the
+CPU package power. `nvidia-smi` and OpenVINO's GPU device (through NVIDIA's OpenCL driver)
+both wake it; the test scripts avoid both. See
+[Layer 2](https://github.com/linux-dell/npu-intel-3720#layer-2-inference-sudo).
